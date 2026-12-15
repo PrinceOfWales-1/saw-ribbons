@@ -1,5 +1,7 @@
 # The case for exactly four layers around saw ribbons
 
+Working draft · 15 December 2026
+
 I think the limit is **exactly four layers** for every saw ribbon in this family, however many teeth you add. The draft gives a way to build four complete layers on the square grid and an argument that no arrangement can fit a fifth.
 
 <picture>
@@ -13,9 +15,9 @@ To build the first layer, surround a ribbon completely with copies of itself. Yo
 
 [Anton Bakker’s Heesch Number Atlas](https://heesch-atlas.netlify.app/census) lists both ribbons, $W(3,3)$ and $W(3,4)$, as well as the five-tooth example. The draft considers the whole family $W(3,k)$ for every integer $k \ge 3$.
 
-[Read the draft](four-coronas.pdf) · [Try the checks](src/anc/README.txt) · [Download the files](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.1)
+[Read the draft](four-coronas.pdf) · [Try the checks](src/anc/README.txt) · [Download the files](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.2)
 
-This is an anonymous working draft. It hasn’t been peer reviewed. I’d particularly welcome a second look at how the finite checks extend to ribbons of any length. If you spot a gap or know of earlier work, I’d be glad to hear from you.
+This draft hasn’t been peer reviewed. I’d particularly welcome a second look at how the finite checks extend to ribbons of any length. If you spot a gap or know of earlier work, I’d be glad to hear from you.
 
 <details>
 <summary>About the draft and code</summary>
