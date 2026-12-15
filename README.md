@@ -2,14 +2,14 @@
 
 I think the limit is **exactly four layers** for every saw ribbon in this family, however many teeth you add. The draft gives a way to build four complete layers on the square grid and an argument that no arrangement can fit a fifth.
 
-```text
-##.##.##.##       ##.##.##.##.##
-##########.       #############.
-##########.       #############.
-..#..#..#..       ..#..#..#..#..
-```
+<picture>
+  <source media="(max-width: 640px)" srcset="./figures/ribbons-stacked.svg">
+  <img src="./figures/ribbons.svg" width="100%" alt="Two saw ribbons drawn to the same scale. The three-tooth ribbon has 31 squares. One extra tooth brings the four-tooth ribbon to 40 squares.">
+</picture>
 
-Each `#` is a square. The ribbon on the left has three teeth. The one on the right has four. To build a layer, surround the ribbon completely with copies of itself. You can rotate or flip them, but they must stay on the grid and cannot overlap.
+Each blue block adds one tooth and nine squares. The four orange squares at the end stay the same.
+
+To build the first layer, surround a ribbon completely with copies of itself. You can rotate or flip the copies, but they must stay on the grid and cannot overlap. For the next layer, surround the whole patch.
 
 [Anton Bakker’s Heesch Number Atlas](https://heesch-atlas.netlify.app/census) lists both ribbons, $W(3,3)$ and $W(3,4)$, as well as the five-tooth example. The draft considers the whole family $W(3,k)$ for every integer $k \ge 3$.
 
