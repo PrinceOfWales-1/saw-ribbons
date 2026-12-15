@@ -15,6 +15,8 @@ To build the first layer, surround a ribbon completely with copies of itself. Yo
 
 [Anton Bakker’s Heesch Number Atlas](https://heesch-atlas.netlify.app/census) lists both ribbons, $W(3,3)$ and $W(3,4)$, as well as the five-tooth example. The draft considers the whole family $W(3,k)$ for every integer $k \ge 3$.
 
+[Explore twenty larger examples](twenty-ribbons/README.md) from 832 to 1,003 squares. Each comes with its cell coordinates and a complete four-layer arrangement. You can [rerun the finite checks](twenty-ribbons/check.cpp) for each size.
+
 [Read the draft](four-coronas.pdf) · [Try the checks](src/anc/README.txt) · [Download the files](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.2)
 
 This draft hasn’t been peer reviewed. I’d particularly welcome a second look at how the finite checks extend to ribbons of any length. If you spot a gap or know of earlier work, I’d be glad to hear from you.
