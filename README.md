@@ -15,6 +15,14 @@ To build the first layer, surround a ribbon completely with copies of itself. Yo
 
 [Anton Bakker’s Heesch Number Atlas](https://heesch-atlas.netlify.app/census) lists both ribbons, $W(3,3)$ and $W(3,4)$, as well as the five-tooth example. The draft considers the whole family $W(3,k)$ for every integer $k \ge 3$.
 
+## Yeah, have a look at this.
+
+[![The 1,003-square saw ribbon with 111 teeth, its four layers and a close-up of the centre tile’s tip.](twenty-ribbons/1003-squares.png)](twenty-ribbons/1003-squares.png)
+
+That’s **1,366 copies** of the same ribbon, centre included. Count every little square and you get **1,370,098**. [See the tile](twenty-ribbons/examples/111-cells.tsv) or [check where every copy goes](twenty-ribbons/examples/111-patch.tsv).
+
+## Check the maths
+
 [Explore twenty larger examples](twenty-ribbons/README.md) from 832 to 1,003 squares. Each comes with its cell coordinates and a complete four-layer arrangement. You can [rerun the finite checks](twenty-ribbons/check.cpp) for each size.
 
 [Read the draft](four-coronas.pdf) · [Try the checks](src/anc/README.txt) · [Download the files](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.2)
