@@ -1,0 +1,670 @@
+% Compile twice with pdflatex. Ancillary programs and certificates are in anc/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\byline}{Anonymous}
+\hypersetup{pdftitle={Grid Heesch number four for saw ribbons},pdfauthor={\byline}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fig}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#1\linewidth]{#2.pdf}\par\smallskip
+\raggedright\small\refstepcounter{figure}\textbf{Figure \thefigure.} #3\end{minipage}\par\medskip}
+\newcommand{\topic}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\mainsection}[1]{\section{#1}}
+\pagestyle{myheadings}
+\markright{\small\itshape Grid Heesch number four for saw ribbons}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Grid Heesch number four for saw ribbons}
+\author{\byline}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that an infinite family of polyominoes has grid Heesch number
+four. Each saw ribbon \(R_k\) consists of \(k\) three-column blocks and a
+fixed end, totalling \(9k+4\) cells. For every integer \(k\ge3\) we construct
+four coronas with each cumulative patch homeomorphic to a closed disc.
+A fifth is impossible even if holes are allowed at every stage. The computer-assisted proof
+uses affine rectangles for the construction and integer difference
+constraints for the obstruction. Python checks the geometric data and
+reductions. Lean verifies selected lemmas, including the obstruction
+conditional on a valid certificate. We also settle four wider examples.
+\end{abstract}
+\mainsection{Introduction}
+How many times can a polyomino surround itself with congruent copies?
+Bakker's Heesch Number Atlas records four coronas for three related
+saw ribbons of areas 31, 40 and 49 \cite{bakker}. We show that inserting
+any number of further copies of the repeated block preserves this value.
+
+Use cell coordinates in \(\Z^2\), with the second coordinate increasing down the
+page in the diagrams. Let \(b(x)=1\) if \(x\equiv 2\pmod 3\), and \(b(x)=0\)
+otherwise. Define
+\[
+ R_k=\{(x,y):0\le x\le 3k,\ b(x)\le y\le b(x)+2\}
+       \ \cup\ \{(3k+1,0)\}.
+\]
+Every column is an interval, and consecutive columns overlap in at least one row.
+Thus the tile is edge-connected and has no hole.
+\fig{.94}{motif}{The 31- and 40-square ribbons \(R_3\) and \(R_4\).
+Alternating shades distinguish the repeated blocks. The terminal four cells
+are highlighted. Colours impose no matching conditions.}
+\begin{theorem}\label{main}
+For every integer \(k\ge3\), \(R_k\) has grid Heesch number four.
+There is a four-corona construction giving a closed disc at each stage.
+Five coronas are impossible on the grid even with holes allowed throughout.
+\end{theorem}
+Up to grid isometry, \(R_3,R_4,R_5\) are Bakker's \(W(3,3),W(3,4),W(3,5)\).
+His census allows holes in the last corona and displays a layout for the first
+of these three tiles. The Tiling Atlas credits Anton Bakker for the 31-cell
+example and records four under both conventions \cite{tiling,log}.
+\newpage
+\mainsection{Coronas on the square grid}
+A copy is the image of the tile by a translation in \(\Z^2\) and a symmetry
+of the square grid fixing the origin. Distinct copies have disjoint cell sets. Contact
+includes meeting at a vertex. For a finite cell set \(P\), put
+\[
+ \HH(P)=(P+\{-1,0,1\}^2)\setminus P.
+\]
+Start with a single tile. Each new corona must cover \(\HH(P)\) completely
+and every new copy must touch \(P\). Here \(P\) is the union of all earlier
+layers. We require the resulting closed patch to have no bounded complementary
+component. We also consider the convention allowing holes in the last layer,
+as in Kaplan's study of unmarked polyforms \cite{kaplan}. The grid Heesch number is the largest attainable
+number of coronas, or infinity if unbounded. We allow reflections throughout.
+We draw no conclusion about placements off the grid.
+
+For the lower bound we obtain a closed topological disc after each step.
+For the upper bound we require only disjoint cells and full coverage of each
+preceding halo. We allow holes at any stage and drop the requirement that
+every added copy touch the preceding patch.
+
+\fig{.635}{patch}{A four-corona patch of \(R_4\). From the highlighted centre
+outwards the layers contain \(1,5,9,21,46\) copies. The 82 copies occupy
+3,280 cells. The drawing was generated from the placement formula.}
+
+\topic{Placement convention}
+Let \(Q(x,y)=(-y,x)\) and \(F(x,y)=(x,-y)\).
+For \(0\le d<8\) put \(D_d=Q^{d\bmod4}F^{\lfloor d/4\rfloor}\).
+For \(k\ge4\), each row \((r,x,y,d,c)\) in Appendix~\ref{lists}
+places the following copies in layer \(r\), for \(0\le j<c\):
+\[
+ D_d R_k+(x,y)+3j\begin{cases}
+ (0,1)&d\text{ even},\\
+ (1,0)&d\text{ odd}.
+ \end{cases}
+\]
+For example, row 15 places copies at \((0,6+3j)\) with \(0\le j<k-3\).
+Summing \(c\) by layer gives \(1,5,k+5,3k+9,8k+14\) copies, hence
+\(12k+34\) in all. The 72 individual placements for \(k=3\) are
+listed separately in the same appendix.
+
+\newpage
+\mainsection{Extending the construction to arbitrary length}
+For \(3\le k\le42\), \code{lower.py} checks disjointness, contact of each new
+copy with the previous patch, coverage of its halo and edge connectivity
+by graph traversal. Connectivity also follows inductively. At a diagonal
+contact the two intervening cells are in the old patch or its covered halo,
+and each copy is edge-connected.
+
+Write \(V,E,F_0\) for the counts of distinct vertices, edges and squares.
+For a connected patch Euler's formula gives \(1-V+E-F_0\) holes.
+We check that this is zero and exclude vertices incident to just two
+diagonally opposite squares. Thus the boundary has degree two at every
+boundary vertex. Its disjoint simple polygonal cycles reduce to one by
+connectivity and absence of holes, so the patch is a closed disc.
+\begin{lemma}\label{lower}
+The finite construction checks through \(k=42\) imply the asserted lower
+bound for all \(k\ge3\).
+\end{lemma}
+\begin{proof}
+Split \(R_k\) into nine horizontal progressions \((3i+a,b)\). For \(a=0,1\)
+use \(b=0,1,2\), and for \(a=2\) use \(b=1,2,3\). The index starts at zero
+and ends at \(k-1\), except that it ends at \(k\) for \(a=0\) and for
+\((a,b)=(1,0)\).
+
+In each row, \(i,j\) vary along perpendicular axes. Each progression
+therefore gives a rectangle on a fixed residue grid modulo three, with
+\(i,j\) uniquely determined at each point. Use half-open intervals by
+adding three to the larger endpoint on each axis.
+\topic{Endpoint bounds}
+In Appendix~\ref{lists} each coordinate is \(3Ak+B\), with
+\(A,B\in\Z\), \(|A|\le2\) and \(|B|\le11\). The counts belong to
+\(\{1,k-3,k-1,k,k+1\}\) and are positive for \(k\ge4\).
+\code{audit\_rows.py} verifies this by exact coefficient arithmetic (Section~8).
+On each axis only one index varies. Its last value is one of
+\(0,k-4,k-2,k-1,k\), so the constant contribution from the index has
+magnitude at most \(3\cdot4=12\). Including the progression offset, a unit
+shift and the half-open conversion gives the endpoint bound
+\[
+ |B_{\rm end}|\le 11+3+12+1+3=30.
+\]
+Unequal slopes differ by at least three. Since \(3\cdot40>2\cdot30\),
+all endpoint orders and ties on each residue grid are fixed for \(k\ge40\).
+Partitioning at these endpoints fixes membership of every elementary
+rectangle in every translated set. Thus disjointness and containment of
+all nine shifts of the preceding patch in the new patch persist from 40.
+Absence of a diagonal pinch persists too, since it depends only on
+membership in the four shifts by \(\{0,1\}^2\).
+
+\topic{Contact of each copy}
+Intersect each noncentral row's rectangles with the eight unit shifts of
+the preceding patch on the same residue grid. Project each nonempty
+intersection onto the axis of \(j\). Subtract the coordinate of that
+progression at \(j=0\) along this axis. Both endpoints are now multiples
+of three. Dividing by three gives precisely the interval of copy indices
+realising that contact. Their union must cover \([0,c)\) in the integers.
+Before division the subtraction adds at most \(11+3=14\) to the bound.
+Include \(0,3c\) among the endpoints. The orders remain fixed since
+\(3\cdot40>2(30+14)\), so coverage of all indices persists.
+
+\topic{Holes}
+Vertices are counted by the union of the four shifts by
+\(\{0,1\}^2\). For each edge direction take the union of the original
+cells and their unit shift perpendicular to the edge. On each residue
+grid, every included elementary rectangle has a product of two affine
+lengths in grid units. Hence for each cumulative patch \(V-E+F_0-1\)
+is a polynomial of degree at most two for \(k\ge40\). It vanishes at
+\(40,41,42\), so it vanishes identically. The direct checks cover all
+smaller lengths. See also Appendix~\ref{mechanics}.
+\end{proof}
+\newpage
+\mainsection{A local obstruction to five coronas}
+Write \(T=R_k\). A directed contact \(A\) is a grid motion for which
+\(AT\) touches \(T\) without overlap. For a pair of copies in a patch,
+express their relative motion in the coordinate system of the first copy.
+Say a tile has \emph{depth at least \(l\)} if every tile at distance strictly
+less than \(l\) in the contact graph has its entire halo covered. This is
+vacuous at depth zero. A neighbour of a tile of depth at least \(l\) has
+depth at least \(l-1\).
+
+In a five-corona patch the centre has depth at least five. Indeed, once
+a halo is covered, all later disjoint tiles are separated from the enclosed
+patch. An edge of the contact graph can therefore change the layer index
+by at most one. All tiles in layers zero through four have covered halos.
+Neither holes nor extra copies disjoint from the earlier patch affect the
+argument. In detail, a tile introduced by step \(r\) lies in the patch whose
+halo is covered by step \(r+1\). Any neighbour outside it must therefore
+be present by step \(r+1\). This uses only disjointness and halo coverage.
+
+\topic{Certificate}
+Each contact is assigned a level \(L\in\{1,\ldots,5\}\) and a rank \(s\),
+either positive or \(-1\). A positive entry includes a cell \(p\).
+The following conditions suffice.
+\begin{enumerate}
+\item Every possible directed contact occurs exactly once. For each positive
+entry, \(p\in\HH(T)\).
+\item Fix a positive entry \(A\) of level \(l\) and rank \(s\). Consider
+every contact \(B\) with \(p\in BT\). Skip those of lower level and those at
+level \(l\) with positive rank strictly below \(s\). Every remaining \(B\)
+must differ from \(A\). Moreover, either \(AT\) and \(BT\) overlap, or
+\(A^{-1}B\) is a contact of level strictly below \(l\).
+\item Each entry of rank \(-1\) has an inverse of positive rank at the same
+level. No rank \(-1\) is allowed at level five.
+\end{enumerate}
+
+\begin{lemma}\label{elim}
+A certificate satisfying these conditions excludes five coronas.
+\end{lemma}
+\begin{proof}
+Induct on \(l\). Through level \(l\), eliminated contacts cannot occur
+between two tiles both of depth at least \(l\). To prove the step, induct on
+positive rank at level \(l\), establishing the stronger claim that such an
+entry cannot start at a tile of depth at least \(l\).
+
+Suppose it did. Its witness cell \(p\) must be covered by some neighbour
+\(B\). Both neighbours have depth at least \(l-1\). A lower-level \(B\)
+is impossible by level induction, and a smaller positive rank at this level
+is impossible by rank induction. Condition 2 now forces an overlap or a
+previously eliminated contact between the two neighbours. Each is impossible.
+Once all positive ranks have been processed, reversal excludes the remaining
+entries for pairs with \emph{both} endpoints of depth at least \(l\).
+
+At level five the centre and each neighbour already have depth at least
+four. Levels one through four cannot supply this contact, and every
+level-five entry is positive. The centre cannot have a neighbour, contradicting
+coverage of its nonempty halo.
+\end{proof}
+
+\newpage
+\mainsection{Encoding infinitely many contact lists}
+The checker \code{upper.py} constructs the directed contact set from cell
+coordinates and verifies the conditions of Section 4 for \(3\le k\le64\). For \(3\le k<18\)
+the file \code{small.txt} lists one record per contact. For \(k\ge18\),
+the 916 rows of \code{rules.json} describe whole progressions of contacts.
+To obtain the rows, we removed a contact when a halo cell had no
+compatible covering copy among the remaining contacts, and applied
+the inverse test at the end of each level. We then grouped contacts
+by orientation and residue and fitted the index formulas to these traces. Only the checks on
+the resulting data and the transfer argument below enter the proof.
+
+\topic{Example}
+For \(R_4\) there are 668 directed contacts. The numbers assigned to
+levels one through five are \(612,24,6,10,16\), respectively. For instance,
+the translation \((0,-3)\) with orientation zero is assigned level five,
+rank one and witness \((13,1)\), just below the end cell. The check considers
+all ways of filling this position, irrespective of which four-layer
+construction one starts from.
+
+\topic{Rule format}
+Each row contains the seventeen integers
+\[
+ (d,a,b,e,c,f,g,L,u,v,w,p,q,r,m,n,o).
+\]
+Its orientation is \(d\), its level is \(L\), and its remaining data are
+\begin{align*}
+ t(i)&=(3ak+b+3ei,\ 3ck+f+3gi),\\
+ s(i)&=uk+vi+w,\\
+ P(i)&=(pk+qi+r,\ mk+ni+o).
+\end{align*}
+Here \(P(i)\) supplies the witness for a positive rank. A stationary row has
+\((e,g)=(0,0)\) and \(i=0\). A moving row has \((e,g)=(1,0)\) or \((0,1)\)
+and \(0\le i\le k-6\). The checker enforces the following restrictions.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Field & Permitted constants or coefficients\\
+\midrule
+Translation & \(-7\le b,f\le10\)\\
+Moving coordinate & \(8\le b\le10\) if \(e=1\), or \(8\le f\le10\) if \(g=1\)\\
+Rank & \((u,v,w)=(0,0,-1)\), or \(u,v\in\{0,1\}\), \(1\le w\le8\)\\
+Witness & \(3\mid p,\ 3\mid m\), \(q,n\in\{0,3\}\), \(|r|,|o|\le13\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each rule's translations form a single point or an axis-parallel interval
+of step three. Its varying coordinate ends with constant between \(-10\)
+and \(-8\), since the last index is \(k-6\). In particular, every translation
+endpoint has absolute constant at most 10. The level and rank sign are
+constant on each rule.
+
+The number of moving rules is 124. Thus the contact list contains
+\(792+124(k-5)=124k+172\) entries when \(k\ge18\). At \(k=64\) the program
+checks 8,108 contacts and 2,028,886 pairs after the skips in condition 2.
+The next section explains why it suffices to stop at this value of \(k\).
+
+\newpage
+\mainsection{Finite reduction for the upper bound}
+\begin{lemma}\label{difference}
+Consider any fixed finite Boolean combination of comparisons
+\[
+ z-z'\le Ak+B,\qquad z,z'\in\{0,i,j\},\qquad |B|\le16
+\]
+with integer coefficients. The existence of integers \(i,j\) satisfying it
+is constant for integer \(k\ge64\).
+\end{lemma}
+\begin{proof}
+Separate the Boolean combination into conjunctions. Negation reverses
+the difference and replaces the bound by \(-Ak-B-1\). Each new absolute
+constant is at most 17. Give the edge \(z'\to z\) the weight on the
+right-hand side. A solution excludes negative cycles by summation.
+Conversely, in their absence, add a source with zero-weight edges to all
+vertices. Shortest path distances give integral values satisfying every
+comparison. Subtract the distance of the vertex named \(0\) to anchor it
+at zero.
+
+Any negative cycle contains a negative simple cycle. With three vertices,
+each simple cycle has weight \(A'k+B'\) with \(|B'|\le51\). Its sign is
+fixed for \(k\ge64\), including the case \(A'=0\). Thus each conjunction,
+and hence their union, has constant feasibility.
+\end{proof}
+
+\begin{proposition}\label{transfer}
+Validity of the rules at \(k=64\) implies validity at every larger \(k\).
+\end{proposition}
+\begin{proof}
+It suffices to express the existence of each possible failure as in
+Lemma~\ref{difference}. A box here is a product of two inclusive step-three
+intervals, with singletons allowed. Signed permutations preserve boxes.
+The set of all pairwise sums or differences of two boxes is again a box,
+since sums of ordinary integer intervals are intervals.
+
+\topic{Geometry}
+The nine progressions of Lemma~\ref{lower} are boxes. For a fixed orientation
+\(D\), all translations causing overlap form \(T-DT=\{x-Dy:x,y\in T\}\).
+Adding \(\{-1,0,1\}^2\) gives all translations causing overlap or contact.
+Taking the set difference gives the contact translations. Both these sets
+and \(\HH(T)\) are Boolean combinations of boxes with inclusive endpoint
+constants of absolute value at most 7. Each slope is divisible by three.
+
+\topic{List coverage and uniqueness}
+Choose a fixed orientation and two fixed residues, and write a proposed
+translation as \((3i+\alpha,3j+\beta)\) with \(0\le\alpha,\beta\le2\).
+Membership in the geometric set and in each rule box is a Boolean combination
+of comparisons of the required form. This covers missing or extra entries
+and overlap of distinct rules. Within a moving rule the index is injective.
+
+\topic{One entry}
+For an entry of index \(i\), the witness must belong to the halo. Inverting
+a motion applies a signed permutation to its negated translation. Membership
+of the inverse in a positive rule of the same level is therefore a finite
+union of box tests. The level and sign need no additional index.
+
+
+\newpage
+\topic{Pairs of entries}
+Fix two rules with indices \(i,j\). To test whether \(B\) covers the
+witness of \(A\), form \(D_B^{-1}(P_A(i)-t_B(j))\) and test membership
+in \(T\). For relative contact use the orientation \(D_A^{-1}D_B\)
+and translation \(D_A^{-1}(t_B(j)-t_A(i))\). Every resulting coordinate
+is a multiple of three times one of
+\[
+ 0,\quad \pm i,\quad \pm j,\quad \pm(i-j),
+\]
+plus an affine function of \(k\) with slope divisible by three.
+Indeed, all index coefficients before subtraction are zero or \(+3\).
+The signed permutation acts after subtraction. Thus no \(i+j\) term
+occurs. Test the relative translation against the overlap boxes and the
+union of lower-level contact boxes. This last lookup is over whole rules,
+so it does not introduce a third free index. Equality of motions is
+tested in the same way. Rank comparisons have index coefficients in
+\(\{0,1\}\) before subtraction and reduce to the same differences.
+
+\topic{Constants}
+The largest absolute constant in a tested coordinate is bounded by
+\(13+10=23\), from a witness minus a translation. Box endpoint constants
+have absolute value at most 10. Residues are independent of \(i,j,k\).
+After checking residues, dividing by three and rounding the integer bound
+gives absolute constant at most 11. Index limits use 6, and positive rank
+comparisons use at most 8 before conversion of a strict inequality.
+These are all within the allowance of 16.
+
+The three tests above cover the three conditions of Section~4, including
+the index bounds in each test. Appendix~\ref{mechanics} describes how
+\code{reduction.py} generates and evaluates the comparisons. If any
+condition failed for some \(k>64\), fix the type of failure, the relevant
+rows or orientation and the residues. Lemma~\ref{difference} would give
+indices witnessing that same type of failure at 64, contrary to the checks.
+\end{proof}
+
+\topic{Conclusion of Theorem~\ref{main}}
+Lemma~\ref{lower} supplies four coronas. The verified contact lists through
+64, Proposition~\ref{transfer} and Lemma~\ref{elim} exclude a fifth for every
+\(k\ge3\). In a grid tiling every tile would have its halo covered and hence have arbitrary depth, which the same certificate excludes.
+
+\mainsection{Wider ribbons}
+For \(w\ge3\), put \(h=wk+w-2\). Take \(h\) columns of height \(w\)
+indexed by \(0\le x<h\). Start each at row zero except for those with
+\(x\equiv w-1\pmod w\), which start at row one. Add \((h,0)\).
+Call the resulting tile \(S_{w,k}\). Its area is \(w^2k+(w-1)^2\), and
+\(S_{3,k}=R_k\).
+\fig{.94}{wider}{The 57- and 91-square ribbons \(S_{4,3}\) and \(S_{5,3}\).
+The latter agrees with Bakker's \(W(5,3)\) in the census \cite{bakker}.}
+
+\newpage
+\begin{proposition}
+The tiles \(S_{4,3},S_{4,4},S_{4,5}\) and \(S_{5,3}\) have grid Heesch
+number four, with the same disc and halo bounds as Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+For each row below, \code{wider.py} checks the explicit patch from
+\code{wider.json} by the tests of Section 3, and the explicit contact list
+from \code{widths.txt} by the three conditions of Section 4. The columns
+count the centre among the copies and count directed contacts.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(w\)&\(k\)&Area&Copies&Contacts&Pair checks\\
+\midrule
+4&3&57&72&704&15,848\\
+4&4&73&82&860&23,180\\
+4&5&89&94&1,016&31,976\\
+5&3&91&72&864&23,207\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite checks and Lemma~\ref{elim} suffice for each entry.
+\end{proof}
+The atlas also records four coronas for \(W(5,3)\) \cite{bakker}.
+The wider examples suggest asking whether \(S_{w,k}\) has grid Heesch
+number four for every \(w,k\ge3\). Our uniform proof treats only \(w=3\).
+
+\mainsection{Reproduction and contributions}
+Run the following in the ancillary directory with Python 3.11 or later,
+using the standard library and keeping assertions enabled.
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}lll@{}}
+python audit\_rows.py & python lower.py & python boxes.py\\
+python upper.py & python reduction.py & python wider.py\\
+python notch.py & &
+\end{tabular}
+\end{center}
+The first script reads \code{scheme(k)} in \code{construction.py} using
+pairs of integer coefficients for \(ak+b\). It evaluates literal loops,
+rejects products of two nonconstant expressions and compares all 54 rows
+to \code{placements.tsv}, the source of Appendix~\ref{lists}. The lower
+checker calls this audit before checking the expanded placements.
+
+The direct checks run through 42 for the construction and 64 for the
+obstruction. Appendix~\ref{mechanics} explains the two symbolic checks.
+The remaining programs check Section~7 and Appendix~\ref{notch}, respectively.
+See \code{README.txt} for output and file formats.
+
+\topic{Formal verification}
+Run \code{python replay.py} in \code{lean} with Lean 4.37.0.
+\code{Transfer.lean} proves Lemma~\ref{difference} and the endpoint and
+interpolation steps of Section~3. \code{Elimination.lean} proves
+Lemma~\ref{elim} and the count in Appendix~\ref{notch}. Its grid theorem
+\code{noFiveRibbon} assumes a valid certificate. The link from the data
+to that hypothesis rests on the geometric proofs and Python checks.
+\topic{Contributions and generative AI}
+The author directed the investigation towards larger square-grid tiles,
+proposed sampling across sizes and suggested changing the repeating interior.
+OpenAI Codex generated the search and verification programs, developed the
+construction and proof arguments, analysed the computations, and drafted
+the manuscript and figures. Codex also wrote the Lean proofs. The certificates are provided for independent
+scrutiny. No claim of historical priority is made.
+
+\newpage
+\appendix
+\section{The cell below the tip}\label{notch}
+Set \(n=3k\) and \(p=(n+1,1)\). This single empty cell lies immediately
+below the end cell of \(R_k\). Every complete first corona has to cover it.
+Which copies could do so without overlapping the centre?
+
+\begin{proposition}
+For \(k\ge3\) exactly \(4k+8\) grid motions place a copy of \(R_k\)
+over \(p\) disjointly from \(R_k\).
+\end{proposition}
+\begin{proof}
+Choose the orientation \(d\) and the cell \(u\) of the incoming copy that
+will cover \(p\). These determine the translation \(p-D_d u\).
+The four cells \((n,0),(n,1),(n,2),(n+1,0)\) of the centre rule out any
+\(u\) for which
+\[
+ u+D_d^{-1}v\in R_k\quad\text{for some }
+ v\in\{(-1,-1),(-1,0),(-1,1),(0,-1)\}.
+\]
+Substituting the column intervals of Section 1 into these four tests gives
+the following list. In the third column \(0\le j<k\).
+\begin{center}
+\begin{tabular}{@{}cllr@{}}
+\toprule
+\(d\)&Individual cells \(u\)&Repeated cells \(u\)&Count\\
+\midrule
+0&\((0,0)\)& &1\\
+1&\((0,2)\)&\((3j+2,3)\)&\(k+1\)\\
+2&\((n,2),(n+1,0)\)& &2\\
+3&\((n+1,0)\)&\((3j+1,0)\)&\(k+1\)\\
+4&\((0,2)\)& &1\\
+5&\((n,0)\)&\((3j,0)\)&\(k+1\)\\
+6&\((n+1,0)\)& &1\\
+7& &\((3j+2,3)\)&\(k\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All listed copies lie in columns at least \(n+1\) with two exceptions.
+For \(d=1,\ u=(0,2)\), column \(n\) contains the cells \((n,3j+3)\)
+for \(0\le j<k\). For \(d=2,\ u=(n,2)\), it contains only \((n,3)\).
+These cells lie below the centre. The four tests exclude the sole central
+cell in column \(n+1\). Thus all listed motions work. The Lean proofs
+\code{mustFit} and \code{allFit} check necessity and sufficiency directly.
+The bijection in \code{notchCount} verifies the sum of the counts.
+\end{proof}
+
+\topic{Where the fifth layer fails}
+For \(k=4\), the 24 possible covering motions have certificate levels
+1, 2 and 4 with multiplicities 13, 6 and 5. If five coronas existed, both
+the centre and its neighbour covering \(p\) would have depth at least four.
+The level induction in Lemma~\ref{elim} eliminates all 24 possibilities.
+This argument applies to every proposed first layer, irrespective of the
+arrangement used to construct four coronas.
+
+For instance, write a motion as \((d,x,y)\), with orientation \(d\) and
+translation \((x,y)\). The copy \((1,16,-1)\) covers \(p=(13,1)\) but
+leaves \(q=(13,2)\) empty. All 32 motions covering \(q\) without
+overlapping the centre overlap this copy. This is a level-one exclusion.
+In contrast, the copy \((5,13,-5)\) in Figure~2 covers both cells. Its
+inverse \((5,5,-13)\) has positive rank at level four. Reversal therefore
+excludes this contact when both copies have depth at least four. Four
+coronas alone guarantee only depth three for the neighbour.
+
+\newpage
+\section{Four-corona placement lists}\label{lists}
+\topic{All \(k\ge4\)}
+Put \(n=3k\). Read down each block. Row numbers refer to the order of
+\code{scheme(k)}. Use the orientation and translation rule in Section~2.
+The last column is the number of copies in a row.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{1.65pt}
+\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{\hspace{14pt}\extracolsep{\fill}}rrrrrr@{\hspace{14pt}\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\textit{No.}&$r$&$x$&$y$&$d$&$c$&\textit{No.}&$r$&$x$&$y$&$d$&$c$&\textit{No.}&$r$&$x$&$y$&$d$&$c$\\
+\midrule
+1&0&$0$&$0$&0&$1$&19&3&$2n+4$&$-n-7$&2&$1$&37&4&$-1$&$2n$&1&$1$\\
+2&1&$0$&$3$&0&$1$&20&3&$n+5$&$-6$&3&$1$&38&4&$-n-3$&$-7$&2&$1$\\
+3&1&$0$&$-3$&0&$1$&21&3&$2n+4$&$n-4$&3&$1$&39&4&$n+2$&$-2n-9$&2&$1$\\
+4&1&$n+1$&$-5$&5&$1$&22&3&$-n-2$&$-5$&4&$1$&40&4&$2n+7$&$n-4$&3&$1$\\
+5&1&$-1$&$1$&2&$1$&23&3&$2n+3$&$n-3$&5&$1$&41&4&$n+3$&$-2n-10$&4&$1$\\
+6&1&$-1$&$4$&2&$1$&24&3&$n+1$&$n$&6&$1$&42&4&$2n+5$&$-5$&4&$1$\\
+7&2&$0$&$-6$&0&$1$&25&3&$-n-5$&$n-3$&7&$1$&43&4&$2n+6$&$n-3$&5&$1$\\
+8&2&$n+2$&$n-4$&0&$1$&26&3&$0$&$2n-1$&7&$1$&44&4&$-n-4$&$2n-1$&6&$1$\\
+9&2&$-1$&$-2$&2&$1$&27&3&$n+3$&$-n-8$&7&$1$&45&4&$2n+3$&$2n-1$&6&$1$\\
+10&2&$-1$&$7$&2&$1$&28&3&$-1$&$10$&2&$k-3$&46&4&$-2n-4$&$-5$&7&$1$\\
+11&2&$n+2$&$-6$&3&$1$&29&3&$-1$&$-n-7$&5&$k+1$&47&4&$n+2$&$n+2$&0&$k-1$\\
+12&2&$n+4$&$-5$&5&$1$&30&3&$n+7$&$-5$&5&$k-1$&48&4&$2n+4$&$-2n-7$&2&$k$\\
+13&2&$n+1$&$n-3$&6&$1$&31&4&$2n+4$&$2n-2$&0&$1$&49&4&$n+8$&$-6$&3&$k-1$\\
+14&2&$-n-2$&$n-3$&7&$1$&32&4&$2n+5$&$-n-11$&0&$1$&50&4&$-n-2$&$-n-5$&4&$k$\\
+15&2&$0$&$6$&0&$k-3$&33&4&$2n+5$&$-n-8$&0&$1$&51&4&$n+1$&$n+3$&6&$k$\\
+16&3&$n+2$&$n-1$&0&$1$&34&4&$-2n-5$&$-4$&1&$1$&52&4&$-2n-2$&$n-3$&7&$k-1$\\
+17&3&$-n-3$&$n-2$&1&$1$&35&4&$-n-6$&$n-2$&1&$1$&53&4&$-n$&$2n-1$&7&$k$\\
+18&3&$-n-3$&$-4$&2&$1$&36&4&$-n-1$&$2n$&1&$1$&54&4&$0$&$-n-8$&7&$k+1$\\
+\bottomrule
+\end{tabular*}\par
+\endgroup\smallskip
+
+\topic{The case \(k=3\)}
+Each tuple is \((r,x,y,d)\) for one copy, with \(c=1\). Read across each
+line. The layer sizes, including the centre, are \(1,5,8,21,37\).
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllll@{}}
+\toprule
+$(0,0,0,0)$&$(1,0,3,0)$&$(1,0,-3,0)$&$(1,10,-5,5)$&$(1,-1,1,2)$&$(1,-1,4,2)$\\
+$(2,-1,7,2)$&$(2,10,6,6)$&$(2,0,-6,0)$&$(2,-1,-2,2)$&$(2,11,-6,3)$&$(2,13,-5,5)$\\
+$(2,11,5,0)$&$(2,-11,6,7)$&$(3,0,17,7)$&$(3,-3,17,7)$&$(3,-6,17,7)$&$(3,-9,17,7)$\\
+$(3,11,8,0)$&$(3,10,9,6)$&$(3,8,-16,5)$&$(3,5,-16,5)$&$(3,2,-16,5)$&$(3,-1,-16,5)$\\
+$(3,-11,-5,4)$&$(3,14,-6,3)$&$(3,16,-5,5)$&$(3,19,-5,5)$&$(3,21,6,5)$&$(3,-12,7,1)$\\
+$(3,-14,6,7)$&$(3,-12,-4,2)$&$(3,22,-16,2)$&$(3,12,-17,7)$&$(3,22,5,3)$&$(4,10,12,6)$\\
+$(4,10,15,6)$&$(4,11,11,0)$&$(4,-11,-8,4)$&$(4,-11,-11,4)$&$(4,-11,-14,4)$&$(4,17,-6,3)$\\
+$(4,11,14,0)$&$(4,-17,6,7)$&$(4,-20,6,7)$&$(4,20,-6,3)$&$(4,22,-19,2)$&$(4,22,-22,2)$\\
+$(4,22,-25,2)$&$(4,9,-17,7)$&$(4,6,-17,7)$&$(4,3,-17,7)$&$(4,0,-17,7)$&$(4,-12,-7,2)$\\
+$(4,-15,7,1)$&$(4,23,-5,4)$&$(4,25,5,3)$&$(4,24,6,5)$&$(4,22,16,0)$&$(4,21,17,6)$\\
+$(4,-13,17,6)$&$(4,-10,18,1)$&$(4,-7,18,1)$&$(4,-4,18,1)$&$(4,-1,18,1)$&$(4,10,18,6)$\\
+$(4,-22,-5,7)$&$(4,-23,-4,1)$&$(4,11,-27,2)$&$(4,12,-28,4)$&$(4,23,-17,0)$&$(4,23,-20,0)$\\
+\bottomrule
+\end{tabular*}\par
+\endgroup\smallskip
+
+
+\newpage
+\section{Replaying the symbolic checks}\label{mechanics}
+\begingroup\small\setlength{\parskip}{4pt}
+\topic{Construction}
+The script \code{boxes.py} uses ordered pairs \((a,b)\) for \(ak+b\).
+On the endpoints in Lemma~\ref{lower}, lexicographic comparison agrees
+with numerical comparison for every \(k\ge40\). For each of the nine
+residue grids, cut at the endpoints of all rectangles from the 54 rows
+and their nine unit shifts, including the zero shift. This gives 3,317
+elementary rectangles meeting at least one shifted set.
+
+For each elementary rectangle, record its earliest layer at each shift,
+using 5 for absence. Two unshifted owners mean overlap. If the minimum
+over shifts is \(r<4\), the unshifted layer must be at most \(r+1\).
+For an unshifted owner later than the minimum, project onto the copy axis as
+in Lemma~\ref{lower} and merge the resulting intervals for that row.
+For each noncentral row these cover \([0,3c)\) before division by three.
+
+At each stage let \(A,R,B,D\) indicate membership for shifts
+\((0,0),(1,0),(0,1),(1,1)\), respectively. Reject either diagonal pair
+alone. Multiply the rectangle's area in grid units by
+\[
+ [A\lor R\lor B\lor D]-[A\lor R]-[A\lor B]+[A].
+\]
+Summing gives \(V-E+F_0\). The coefficients of \(k^2,k,1\) are
+\((0,0,1)\) at all five stages, giving a direct check of the interpolation.
+
+\topic{Obstruction}
+The script \code{reduction.py} builds affine coordinates from the 916
+rules. Each box test first matches fixed residues. The routine \code{le}
+converts the remaining scalar comparisons by the identity
+\[
+ ak+ui+vj+b\le 0
+ \iff (u/h)i+(v/h)j\le -(a/h)k+\lfloor-b/h\rfloor,
+\]
+where \(h=3\) for coordinates and \(h=1\) for ranks and indices. A strict
+test first adds one to \(b\). The routine checks divisibility, that the
+left side is a difference of two of \(0,i,j\), and the bound 16.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \code{geometry} tests all eight orientations and nine residue pairs.
+At 64 it enumerates the finite integer intervals given by the normalised
+box bounds, with no prior bound on \(i,j\). The listed boxes must be
+disjoint and their union must equal the contact set.
+\item \code{pairs} tests each positive witness against the halo and each
+reversal against the positive boxes of its level, rejecting reversals at
+level five. For ordered pairs with \(A\) positive and \(L_B\ge L_A\),
+let \(E\) impose both index domains, coverage of \(P_A\) by \(B\) and the
+rank restriction of condition 2. Let \(O\) denote overlap and \(C\)
+membership of \(A^{-1}B\) in an earlier level. The failure test is
+\(E\land ((A=B)\lor\neg(O\lor C))\).
+\end{itemize}
+At \(k=64\), bit \(59i+j\) records truth for \(0\le i,j\le58\). Both sides of
+each implication are generated even if its premise is false at 64.
+The 735,666 ordered row pairs after fixed exclusions give 2,028,886
+eligible index pairs and no failures. Across all tests there are 273
+distinct normalised comparisons with maximum absolute constant 7.
+Use \verb|python reduction.py --atoms| to list them.
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright\setlength\itemsep{2pt}
+\bibitem{bakker} A. Bakker, \emph{Heesch Number Atlas}, Heesch tiles by size,
+square-grid examples \(W(3,3)\), \(W(3,4)\), \(W(3,5)\), \(W(5,3)\).
+Data stamp 19 October 2026. \url{https://heesch-atlas.netlify.app/census}.
+\bibitem{tiling} The Tiling Atlas, \emph{How far a shape gets}, section on named
+polyominoes, accessed 15 December 2026.
+\url{https://www.thetilingatlas.com/learn/heesch}.
+\bibitem{log} TilingAtlas, \href{https://github.com/AlessandroLongo23/TilingAtlas/blob/0798521caa657a8d9f110d1547e8a799a472fbad/experiments/results/heesch-named-tiles-2026-10-13.log}{\emph{Named-tile solver log}}, repository history at commit \code{0798521c},
+entry for the 31-cell saw ribbon \(W(3,3)\).
+\bibitem{kaplan} C. S. Kaplan, Heesch numbers of unmarked polyforms,
+\emph{Contributions to Discrete Mathematics} \textbf{17}(2) (2022), 150--171.
+\url{https://doi.org/10.55016/ojs/cdm.v17i2.72886}.
+\end{thebibliography}
+\endgroup
+\end{document}
