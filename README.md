@@ -29,10 +29,15 @@ That’s **1,366 copies** of the same ribbon, centre included. Count every littl
 
 This draft hasn’t been peer reviewed. I’d particularly welcome a second look at how the finite checks extend to ribbons of any length. If you spot a gap or know of earlier work, I’d be glad to hear from you.
 
-<details>
-<summary>About the draft and code</summary>
+## Contributors
 
-The author suggested exploring larger tiles, sampling across sizes and varying the repeating section. OpenAI Codex developed the arguments, wrote the code and drafted the manuscript and figures. Section 8 describes the contributions.
+- **The author** directed the search towards larger square-grid tiles, proposed testing a sample of shapes at each size and suggested varying the repeating section of the ribbon.
+- **OpenAI Codex** (AI assistant) developed the four-layer construction for the family and the argument ruling out a fifth layer on the grid. It wrote the search and verification programs, formalised parts of the argument in Lean, analysed the results and drafted the manuscript and figures.
+
+Section 8 of the [draft](four-coronas.pdf) describes these contributions.
+
+<details>
+<summary>Verification and build instructions</summary>
 
 The [verification notes](src/anc/README.txt) cover the Python programs and the parts formalised in Lean. To build the PDF, run `pdflatex -no-shell-escape main.tex` twice in [src](src).
 
