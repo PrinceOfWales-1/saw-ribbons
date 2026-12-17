@@ -50,4 +50,4 @@ These dates come from this repository's commits and releases, in UTC.
 | 15 December 2026 | [v0.1.2](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.2) restored the author's name, with the mathematics unchanged |
 | 15 December 2026 | Twenty larger examples, k = 92 to 111, and a C++ checker added ([65f2363](https://github.com/PrinceOfWales-1/saw-ribbons/commit/65f2363)) |
 | 16 December 2026 | Contributions described in the README ([01ef388](https://github.com/PrinceOfWales-1/saw-ribbons/commit/01ef388)) |
-| 17 December 2026 | Licences, citation details and this record added in [v0.1.3](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.3). The account of how the project started was added afterwards, here and in Section 8 of the draft |
+| 17 December 2026 | Licences, citation details and this record added in [v0.1.3](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.3). [v0.1.4](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.4) added the account of how the project started, here and in Section 8 of the draft |
