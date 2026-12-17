@@ -1,6 +1,8 @@
 # The case for exactly four layers around saw ribbons
 
-Working draft · 15 December 2026
+Owain Dutfield · Working draft · 15 December 2026
+
+> **Status:** the finite cases have been checked by computer. The argument for every length is written up but hasn’t been independently confirmed or peer reviewed. See the [research record](RESEARCH.md).
 
 I think the limit is **exactly four layers** for every saw ribbon in this family, however many teeth you add. The draft gives a way to build four complete layers on the square grid and an argument that no arrangement can fit a fifth.
 
@@ -25,16 +27,20 @@ That’s **1,366 copies** of the same ribbon, centre included. Count every littl
 
 [Explore twenty larger examples](twenty-ribbons/README.md) from 832 to 1,003 squares. Each comes with its cell coordinates and a complete four-layer arrangement. You can [rerun the finite checks](twenty-ribbons/check.cpp) for each size.
 
-[Read the draft](four-coronas.pdf) · [Try the checks](src/anc/README.txt) · [Download the files](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.2)
+[Read the draft](four-coronas.pdf) · [Try the checks](src/anc/README.txt) · [Download the files](https://github.com/PrinceOfWales-1/saw-ribbons/releases)
 
 This draft hasn’t been peer reviewed. I’d particularly welcome a second look at how the finite checks extend to ribbons of any length. If you spot a gap or know of earlier work, I’d be glad to hear from you.
 
 ## Contributors
 
-- **The author** directed the search towards larger square-grid tiles, proposed testing a sample of shapes at each size and suggested varying the repeating section of the ribbon.
+- **Owain Dutfield** directed the search towards larger square-grid tiles, proposed testing a sample of shapes at each size and suggested varying the repeating section of the ribbon.
 - **OpenAI Codex** (AI assistant) developed the four-layer construction for the family and the argument ruling out a fifth layer on the grid. It wrote the search and verification programs, formalised parts of the argument in Lean, analysed the results and drafted the manuscript and figures.
 
 Section 8 of the [draft](four-coronas.pdf) describes these contributions.
+
+## Citing and reusing this work
+
+Use the details in [CITATION.cff](CITATION.cff), or GitHub’s “Cite this repository” button. Code is under the MIT License, and the draft, figures and data are under CC BY 4.0. See [licensing](LICENSING.md).
 
 <details>
 <summary>Verification and build instructions</summary>
