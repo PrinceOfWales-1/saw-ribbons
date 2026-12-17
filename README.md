@@ -31,12 +31,17 @@ That’s **1,366 copies** of the same ribbon, centre included. Count every littl
 
 This draft hasn’t been peer reviewed. I’d particularly welcome a second look at how the finite checks extend to ribbons of any length. If you spot a gap or know of earlier work, I’d be glad to hear from you.
 
-## Contributors
+## How this started
 
-- **Owain Dutfield** directed the search towards larger square-grid tiles, proposed testing a sample of shapes at each size and suggested varying the repeating section of the ribbon.
-- **OpenAI Codex** (AI assistant) developed the four-layer construction for the family and the argument ruling out a fifth layer on the grid. It wrote the search and verification programs, formalised parts of the argument in Lean, analysed the results and drafted the manuscript and figures.
+I was looking through the Heesch number 4 examples in [Anton Bakker’s Heesch Number Atlas](https://heesch-atlas.netlify.app/census) and noticed that the largest square-grid ones seemed to follow the same pattern. I wondered whether it would keep working for much larger tiles, so I directed an AI-assisted search to find out. It did for every size we checked, up to 1,003 squares, and that led to the draft argument for every length.
 
-Section 8 of the [draft](four-coronas.pdf) describes these contributions.
+## What the AI did
+
+I used OpenAI Codex throughout. It developed the general four-layer construction and the argument against a fifth layer, wrote the code and Lean proofs, and drafted the manuscript and figures. Section 8 of the [draft](four-coronas.pdf) describes these contributions.
+
+## What was already known
+
+$W(3,3)$, $W(3,4)$ and $W(3,5)$ come from Anton Bakker’s programme and were already listed in the atlas. My question was whether the pattern continued.
 
 ## Citing and reusing this work
 

@@ -2,13 +2,19 @@
 
 Last updated 17 December 2026.
 
-## Who did what
+I’m Owain Dutfield, the author of this project.
 
-Owain Dutfield is the author of this project, and directed the search towards larger square-grid tiles, proposed testing a sample of shapes at each size and suggested varying the repeating section of the ribbon.
+## How this started
 
-OpenAI Codex, an AI assistant, developed the four-layer construction for the family and the argument against a fifth layer. It also wrote the programs and Lean proofs, analysed the results and drafted the manuscript and figures. Section 8 of the [draft](four-coronas.pdf) gives the same account.
+I was looking through the Heesch number 4 examples in [Anton Bakker’s Heesch Number Atlas](https://heesch-atlas.netlify.app/census) and noticed that the largest square-grid ones seemed to follow the same pattern. I wondered whether it would keep working for much larger tiles, so I directed an AI-assisted search to find out. It did for every size we checked, up to 1,003 squares, and that led to the draft argument for every length.
 
-Three members of the family were already listed in [Anton Bakker's Heesch Number Atlas](https://heesch-atlas.netlify.app/census): W(3,3), W(3,4) and W(3,5).
+## What the AI did
+
+I used OpenAI Codex throughout. It developed the general four-layer construction and the argument against a fifth layer, wrote the code and Lean proofs, and drafted the manuscript and figures. Section 8 of the [draft](four-coronas.pdf) describes these contributions.
+
+## What was already known
+
+$W(3,3)$, $W(3,4)$ and $W(3,5)$ come from Anton Bakker’s programme and were already listed in the atlas. My question was whether the pattern continued.
 
 ## What is being studied
 
@@ -44,4 +50,4 @@ These dates come from this repository's commits and releases, in UTC.
 | 15 December 2026 | [v0.1.2](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.2) restored the author's name, with the mathematics unchanged |
 | 15 December 2026 | Twenty larger examples, k = 92 to 111, and a C++ checker added ([65f2363](https://github.com/PrinceOfWales-1/saw-ribbons/commit/65f2363)) |
 | 16 December 2026 | Contributions described in the README ([01ef388](https://github.com/PrinceOfWales-1/saw-ribbons/commit/01ef388)) |
-| 17 December 2026 | Licences, citation details and this record added |
+| 17 December 2026 | Licences, citation details and this record added in [v0.1.3](https://github.com/PrinceOfWales-1/saw-ribbons/releases/tag/v0.1.3). The account of how the project started was added afterwards, here and in Section 8 of the draft |
